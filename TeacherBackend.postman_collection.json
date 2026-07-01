@@ -1,0 +1,184 @@
+{
+	"info": {
+		"_postman_id": "db715f77-be8d-4388-a47f-58dddb6cf6a1",
+		"name": "TeacherBackend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "45713822",
+		"_collection_link": "https://abhishekkumarsingh-411736.postman.co/workspace/7fd4ee05-acb5-482e-957b-9aef955e002d/collection/45713822-db715f77-be8d-4388-a47f-58dddb6cf6a1?action=share&source=collection_link&creator=45713822"
+	},
+	"item": [
+		{
+			"name": "createUser",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"fullName\":\"Abhishek Kumar Singh\",\r\n    \"email\":\"abc@gmail.com\",\r\n    \"phone\":\"8789876789\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/users/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createTeachers",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"fullName\": \"Anita Verma\",\n      \"email\": \"anita@example.com\",\n      \"specialization\": \"Mathematics\",\n      \"experience\": 5\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/teachers",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"teachers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "createSessions",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"teacherId\": \"6a4519af2bba85c1a7642e07\",\n      \"startTime\": \"2026-07-02T10:00:00.000Z\",\n      \"endTime\": \"2026-07-02T11:00:00.000Z\"\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/sessions",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"sessions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "availableSession",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/sessions/available?dateTimestamp=1782950400000",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"sessions",
+						"available"
+					],
+					"query": [
+						{
+							"key": "dateTimestamp",
+							"value": "1782950400000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bookSession",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n      \"userId\": \"6a4517b446185ca4d2e36efe\"\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/sessions/6a451a192bba85c1a7642e08/book",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"sessions",
+						"6a451a192bba85c1a7642e08",
+						"book"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "completeSession",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "getAllSession",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
